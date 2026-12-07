@@ -800,10 +800,17 @@ fieldset { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
 
 <script>
 // ===== SHARED SCHEDULE SETUP =====
-// Paste your Firebase Realtime Database address between the quotes, for example
-// "https://your-project-default-rtdb.firebaseio.com"
-// While this is empty, reservations are saved on one device only.
-const DATABASE_URL = "";
+// Replace these values with the Firebase Web App config from:
+// Firebase Console > Project settings > General > Your apps > SDK setup.
+// This browser config is intended for client-side use. Never paste service-account
+// files, private keys, or other server credentials into this public repository.
+const FIREBASE_CONFIG = {
+  apiKey: "PASTE_API_KEY_HERE",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  databaseURL: "YOUR_DATABASE_URL",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "PASTE_APP_ID_HERE"
+};
 </script>
 
 <script>
@@ -874,8 +881,9 @@ const state = {
   date: now().date,
   filter: "all",
   bookings: new Map(),   // "YYYY-MM-DD_HHMM" -> booking
-  store: null,           // set once storage is ready
-  online: true
+  store: null,           // set once shared Firebase storage is ready
+  userId: null,          // Firebase anonymous user ID for this browser
+  online: false
 };
 // Start on the next day that still has a session left.
 if (slotsFor(state.date).every(m => isPast(state.date, m))) state.date = addDays(state.date, 1);
@@ -974,7 +982,7 @@ function showForm(date, m) {
     e.preventDefault();
     if (isPast(date, m)) { fail("That time has already started. Pick a later one."); return; }
     go.disabled = true; err.hidden = true;
-    const booking = { date, start: key(m), team: sel.value, note: note.value.trim(), by: deviceId };
+    const booking = { date, start: key(m), team: sel.value, note: note.value.trim(), by: state.userId };
     try {
       const ok = await state.store.create(`${date}_${key(m)}`, booking);
       if (!ok) { fail("Someone else just took this time. Close and pick another."); return; }
@@ -991,7 +999,7 @@ function showBooking(id) {
   const b = state.bookings.get(id);
   if (!b) return;
   const m = toMin(b.start);
-  const mine = b.by === deviceId;
+  const mine = Boolean(state.userId) && b.by === state.userId;
   const can = state.online && mine && !isPast(b.date, m);
   const err = el("p", { class: "error", role: "alert", hidden: true });
   let armed = false;
@@ -1006,7 +1014,7 @@ function showBooking(id) {
     el("h2", { id: "dlgTitle" }, teamName(b.team)),
     el("p", {}, when(b.date, m)),
     b.note ? el("p", {}, b.note) : null,
-    mine ? null : el("p", {}, "This time is reserved. It can only be cancelled from the device that booked it, or by whoever manages the schedule."),
+    mine ? null : el("p", {}, "This time is reserved. It can only be cancelled from the browser that made the reservation."),
     err,
     el("div", { class: "actions" }, el("button", { class: "btn", type: "button", onclick: () => dlg.close() }, "Close"), can ? cancel : null)].filter(Boolean));
   if (!dlg.open) dlg.showModal();
@@ -1019,54 +1027,129 @@ function toast(msg) {
 }
 function notice(msg) { $("notice").textContent = msg; $("notice").hidden = !msg; }
 
-// ---- Storage ----
-// Remembers which reservations were made on this device, so it can cancel them.
+// ---- Shared Firebase storage ----
+// Keep the previous device ID only to import reservations from this browser's
+// old local preview into the shared database.
 const deviceId = pref.get("bcgolf.device") || Math.random().toString(36).slice(2, 12);
 pref.set("bcgolf.device", deviceId);
 
 const valid = b => b && /^\d{4}-\d\d-\d\d$/.test(b.date) && /^\d{4}$/.test(b.start) && TEAMS.some(t => t.id === b.team);
 
-function useLocal() {
-  let saved = {};
-  try { saved = JSON.parse(pref.get("bcgolf.bookings") || "{}"); } catch {}
-  state.bookings = new Map(Object.entries(saved).filter(([, b]) => valid(b)));
-  const persist = () => pref.set("bcgolf.bookings", JSON.stringify(Object.fromEntries(state.bookings)));
-  state.store = {
-    local: true,
-    async create(id, b) { if (state.bookings.has(id)) return false; state.bookings.set(id, b); persist(); return true; },
-    async remove(id) { state.bookings.delete(id); persist(); }
-  };
-  notice("Preview mode: reservations are saved on this device only. Other people can't see them.");
-  render();
+function firebaseConfigReady() {
+  const required = ["apiKey", "authDomain", "databaseURL", "projectId", "appId"];
+  return required.every(key => {
+    const value = FIREBASE_CONFIG[key];
+    return typeof value === "string" && value.trim() && !/(PASTE_|YOUR_)/i.test(value.trim());
+  });
+}
+
+function readOldLocalBookings() {
+  try { return JSON.parse(pref.get("bcgolf.bookings") || "{}"); }
+  catch { return {}; }
 }
 
 async function connect() {
-  if (!DATABASE_URL) return useLocal();
-  const SDK = "https://www.gstatic.com/firebasejs/13.3.0/";
-  const [{ initializeApp }, fb] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-database.js")]);
-  const db = fb.getDatabase(initializeApp({ databaseURL: DATABASE_URL }));
-  const slot = id => fb.ref(db, "bookings/" + id);
+  if (!firebaseConfigReady()) {
+    state.online = false;
+    notice("Shared reservations are not connected yet. Add your Firebase Web App config in index.html, then publish the site again.");
+    render();
+    return;
+  }
+
+  const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
+  const [appSdk, authSdk, dbSdk] = await Promise.all([
+    import(SDK + "firebase-app.js"),
+    import(SDK + "firebase-auth.js"),
+    import(SDK + "firebase-database.js")
+  ]);
+
+  const app = appSdk.initializeApp(FIREBASE_CONFIG);
+  const auth = authSdk.getAuth(app);
+
+  // Reuse this browser's anonymous Firebase identity after page reloads.
+  const existingUser = await new Promise((resolve, reject) => {
+    let unsubscribe = () => {};
+    unsubscribe = authSdk.onAuthStateChanged(auth, user => {
+      unsubscribe();
+      resolve(user);
+    }, error => {
+      unsubscribe();
+      reject(error);
+    });
+  });
+  const user = existingUser || (await authSdk.signInAnonymously(auth)).user;
+  state.userId = user.uid;
+
+  const db = dbSdk.getDatabase(app);
+  const slot = id => dbSdk.ref(db, "bookings/" + id);
   const store = {
-    async create(id, b) {
-      // A transaction means two people can't both get the same time.
-      const result = await fb.runTransaction(slot(id), current => current === null ? b : undefined, { applyLocally: false });
+    async create(id, booking) {
+      // Atomic create prevents two devices from reserving the same time.
+      const result = await dbSdk.runTransaction(
+        slot(id),
+        current => current === null ? booking : undefined,
+        { applyLocally: false }
+      );
       return result.committed;
     },
-    async remove(id) { await fb.remove(slot(id)); }
+    async remove(id) {
+      // Database rules only permit the authenticated owner to remove a booking.
+      await dbSdk.remove(slot(id));
+    }
   };
+
+  // Import reservations from this browser's old local preview, when present.
+  // Local preview bookings on other devices were never uploaded and cannot be
+  // transferred automatically.
+  const oldBookings = readOldLocalBookings();
+  let imported = 0;
+  for (const [id, booking] of Object.entries(oldBookings)) {
+    if (!valid(booking) || booking.by !== deviceId || !/^\d{4}-\d\d-\d\d_\d{4}$/.test(id)) continue;
+    const sharedBooking = { ...booking, by: user.uid };
+    const result = await dbSdk.runTransaction(
+      slot(id),
+      current => current === null ? sharedBooking : undefined,
+      { applyLocally: false }
+    );
+    if (result.committed) imported++;
+  }
+  if (Object.keys(oldBookings).length) pref.set("bcgolf.bookings", "{}");
+
+  state.store = store;
   const offline = "Can't reach the shared schedule. Booking is paused until the connection returns.";
-  let slow = setTimeout(() => { state.online = false; notice(offline); render(); }, 8000);
-  fb.onValue(fb.ref(db, ".info/connected"), snap => {
-    clearTimeout(slow);
-    if (snap.val()) { state.online = true; notice(""); render(); }
-    else slow = setTimeout(() => { state.online = false; notice(offline); render(); }, 4000);
-  });
-  // Fires right away, then again every time any device books or cancels.
-  fb.onValue(fb.ref(db, "bookings"), snap => {
-    state.bookings = new Map(Object.entries(snap.val() || {}).filter(([, b]) => valid(b)));
-    state.store = store;
+  let slow = setTimeout(() => {
+    state.online = false;
+    notice(offline);
     render();
-  }, () => notice("The schedule couldn't be loaded. Check the database rules."));
+  }, 8000);
+
+  dbSdk.onValue(dbSdk.ref(db, ".info/connected"), snap => {
+    if (snap.val()) {
+      clearTimeout(slow);
+      state.online = true;
+      notice("");
+    } else {
+      state.online = false;
+      slow = setTimeout(() => {
+        state.online = false;
+        notice(offline);
+        render();
+      }, 4000);
+    }
+    render();
+  });
+
+  // Every visitor receives live updates as any device books or cancels.
+  dbSdk.onValue(dbSdk.ref(db, "bookings"), snap => {
+    state.bookings = new Map(Object.entries(snap.val() || {}).filter(([, b]) => valid(b)));
+    render();
+    if (imported) toast(`Moved ${imported} previous reservation${imported === 1 ? "" : "s"} to the shared schedule`);
+  }, error => {
+    state.online = false;
+    notice("The shared schedule couldn't be loaded. Check your Firebase database rules.");
+    console.error("Firebase schedule read failed:", error);
+    render();
+  });
 }
 
 $("filter").append(el("option", { value: "all" }, "All teams"), ...TEAMS.map(t => el("option", { value: t.id }, teamName(t.id))));
@@ -1082,7 +1165,13 @@ $("next").addEventListener("click", () => goMonth(monthStart(state.date, 1)));
 $("todayBtn").addEventListener("click", () => goTo(now().date));
 setInterval(render, 60000);
 render();
-connect().catch(() => notice("The schedule couldn't be loaded. Refresh the page to try again."));
+connect().catch(error => {
+  state.online = false;
+  state.store = null;
+  notice("The shared schedule could not connect. Check the Firebase Web App config, enable Anonymous sign-in, and publish the database rules.");
+  console.error("Firebase connection failed:", error);
+  render();
+});
 })();
 </script>
 
