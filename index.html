@@ -768,6 +768,31 @@ fieldset { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
     <select id="filter"></select>
     <ul class="up" id="upcoming"></ul>
   </aside>
+
+<style>
+#facility-gallery{margin:28px auto 36px;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:0 12px 30px rgba(42,20,22,.07)}
+#facility-gallery .gallery-intro{max-width:680px;margin:0 0 20px;color:var(--muted)}
+#facility-gallery h2{margin:0 0 8px;font-family:var(--display);color:var(--maroon-deep)}
+#facility-gallery .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#facility-gallery figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
+#facility-gallery figure:first-child{grid-column:1/-1}
+#facility-gallery img{display:block;width:100%;height:clamp(180px,28vw,340px);object-fit:contain;background:#f7f7f7}
+#facility-gallery figure:first-child img{height:clamp(230px,38vw,440px)}
+#facility-gallery figcaption{padding:11px 13px;color:var(--ink);font-weight:700}
+@media(max-width:620px){#facility-gallery .gallery-grid{grid-template-columns:1fr}#facility-gallery figure:first-child{grid-column:auto}#facility-gallery img,#facility-gallery figure:first-child img{height:auto;max-height:360px}}
+</style>
+<section id="facility-gallery" aria-labelledby="facility-gallery-title">
+  <h2 id="facility-gallery-title">Explore Barren County Golf</h2>
+  <p class="gallery-intro">Home of the Trojans and Trojanettes. Take a look at our golf program, facility, and the people who help make it possible.</p>
+  <div class="gallery-grid">
+    <figure><img src="02-barren-county-golf-logo.png" alt="Barren County Trojans and Trojanettes golf logo"><figcaption>Home of the Trojans &amp; Trojanettes</figcaption></figure>
+    <figure><img src="04-golf-simulator-facility-exterior.png" alt="Entrance to the Barren County indoor golf facility"><figcaption>Indoor golf facility</figcaption></figure>
+    <figure><img src="05-golf-simulator-interior.png" alt="Inside the Barren County golf simulator room"><figcaption>Golf simulator room</figcaption></figure>
+    <figure><img src="01-bcatc-instructor-contact.png" alt="Barren County Area Technology Center instructor contact information"><figcaption>Program contact</figcaption></figure>
+    <figure><img src="03-school-principal-contact.png" alt="Barren County school principal contact information"><figcaption>School administration</figcaption></figure>
+  </div>
+</section>
+
 </main>
 
 <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
