@@ -1,0 +1,29 @@
+{
+  "rules": {
+    "bookings": {
+      ".read": "auth != null",
+      "$slot": {
+        ".write": "auth != null && ((!data.exists() && newData.exists() && newData.child('by').val() == auth.uid) || (data.exists() && !newData.exists() && data.child('by').val() == auth.uid))",
+        ".validate": "$slot.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{4}$/) && newData.hasChildren(['date','start','team','by'])",
+        "date": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+        },
+        "start": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}$/)"
+        },
+        "team": {
+          ".validate": "newData.isString() && newData.val().matches(/^(hsb|hsg|msb|msg)$/)"
+        },
+        "note": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
