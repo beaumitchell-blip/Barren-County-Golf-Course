@@ -1,734 +1,137 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#42151b"><meta name="description" content="Reserve a 45-minute session at the Barren County Golf Simulator."><title>Barren County Golf Simulator</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Barren County Golf Simulator</title>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Graduate&display=swap">
 <style>
+/* Layout: maroon masthead (logo + school photo), then a day-by-day tee sheet with a team and reservations rail */
+:root{
+  --bg:#f6f3f2; --surface:#fff; --ink:#241315; --muted:#6d5b5d; --line:#e2d8d7;
+  --maroon:#632024; --gold:#ffc20e; --accent:#632024; --on-accent:#fff; --soft:#fff4d1; --danger:#a3261b;
+  --hsb:#632024; --hsb-ink:#fff; --hsg:#ffc20e; --hsg-ink:#2b1604;
+  --msb:#1f5c4a; --msb-ink:#fff; --msg:#5b4a91; --msg-ink:#fff;
+  --display:"Graduate","Rockwell",Georgia,serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --data:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#160d0e; --surface:#221416; --ink:#f4eaea; --muted:#bba6a8; --line:#40292c;
+  --accent:#ffc20e; --on-accent:#2b1604; --soft:#38290b; --danger:#ff9d91;
+  --hsb:#9a3b42; --msb:#2d7a63; --msg:#7765b3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#160d0e; --surface:#221416; --ink:#f4eaea; --muted:#bba6a8; --line:#40292c;
+  --accent:#ffc20e; --on-accent:#2b1604; --soft:#38290b; --danger:#ff9d91;
+  --hsb:#9a3b42; --msb:#2d7a63; --msg:#7765b3; color-scheme:dark}
 
-/* Barren County Golf Simulator — refreshed visual theme */
-:root {
-  color-scheme: light;
-  --bg: #f3f5f3;
-  --surface: #ffffff;
-  --surface-soft: #f8faf8;
-  --ink: #251719;
-  --muted: #75696a;
-  --line: #e8e1df;
-  --maroon: #632024;
-  --maroon-deep: #42151b;
-  --gold: #ffc20e;
-  --accent: #632024;
-  --on-accent: #ffffff;
-  --soft: #fff7df;
-  --danger: #a3261b;
-  --hsb: #632024;
-  --hsb-ink: #ffffff;
-  --hsg: #ffc20e;
-  --hsg-ink: #2b1604;
-  --msb: #24634f;
-  --msb-ink: #ffffff;
-  --msg: #65539b;
-  --msg-ink: #ffffff;
-  --display: "Graduate", "Rockwell", Georgia, serif;
-  --body: "Barlow", system-ui, sans-serif;
-  --data: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
-  --radius: 16px;
-  --shadow: 0 12px 32px rgba(42, 20, 22, .07);
-  --shadow-hover: 0 16px 34px rgba(42, 20, 22, .12);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #160e10;
-    --surface: #24191b;
-    --surface-soft: #2c2022;
-    --ink: #f5eceb;
-    --muted: #bdabad;
-    --line: #443235;
-    --accent: #ffc20e;
-    --on-accent: #2b1604;
-    --soft: #382d19;
-    --danger: #ff9d91;
-    --hsb: #9a3b42;
-    --msb: #2d7a63;
-    --msg: #7765b3;
-    --shadow: 0 12px 32px rgba(0, 0, 0, .2);
-    --shadow-hover: 0 16px 34px rgba(0, 0, 0, .28);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #160e10;
-  --surface: #24191b;
-  --surface-soft: #2c2022;
-  --ink: #f5eceb;
-  --muted: #bdabad;
-  --line: #443235;
-  --accent: #ffc20e;
-  --on-accent: #2b1604;
-  --soft: #382d19;
-  --danger: #ff9d91;
-  --hsb: #9a3b42;
-  --msb: #2d7a63;
-  --msg: #7765b3;
-  --shadow: 0 12px 32px rgba(0, 0, 0, .2);
-  --shadow-hover: 0 16px 34px rgba(0, 0, 0, .28);
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-}
-body {
-  margin: 0;
-  padding: 0;
-  min-width: 320px;
-  background:
-    radial-gradient(ellipse at 8% 18%, rgba(99, 32, 36, .045), transparent 30rem),
-    var(--bg);
-  color: var(--ink);
-  font: 16px/1.5 var(--body);
-  -webkit-font-smoothing: antialiased;
-}
-img { max-width: 100%; }
-[hidden]:not([hidden=until-found i]) { display: none !important; }
-.wrap {
-  width: min(1240px, 100%);
-  margin-inline: auto;
-  padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px));
-}
-button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-button:disabled { cursor: default; }
-:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
-}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-/* Header / school identity */
-header {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-  padding-top: env(safe-area-inset-top, 0px);
-  color: #fff;
-  background:
-    radial-gradient(ellipse at 88% 14%, rgba(255, 194, 14, .17), transparent 25rem),
-    linear-gradient(118deg, #3e1218 0%, #632024 54%, #792c30 100%);
-  border-bottom: 6px solid var(--gold);
-}
-header::before,
-header::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 50%;
-}
-header::before {
-  width: 430px;
-  height: 430px;
-  right: -190px;
-  top: -260px;
-}
-header::after {
-  width: 560px;
-  height: 560px;
-  right: -270px;
-  top: -320px;
-}
-.mast {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
-  gap: clamp(24px, 4vw, 54px);
-  align-items: center;
-  padding-block: 30px 32px;
-}
-.brand {
-  display: flex;
-  gap: 22px;
-  align-items: center;
-  min-width: 0;
-}
-.brand img {
-  width: clamp(84px, 10vw, 116px);
-  height: clamp(84px, 10vw, 116px);
-  flex: none;
-  object-fit: cover;
-  border: 4px solid rgba(255,255,255,.92);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(0,0,0,.2);
-}
-h1 {
-  margin: 0;
-  font: 400 clamp(1.65rem, 3.3vw, 2.65rem)/1.13 var(--display);
-  letter-spacing: -.035em;
-  text-wrap: balance;
-}
-.brand p {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 13px 0 0;
-  color: #ffdf80;
-  font-size: .98rem;
-  font-weight: 600;
-  letter-spacing: .015em;
-}
-.brand p::before {
-  content: "";
-  width: 24px;
-  height: 2px;
-  flex: none;
-  background: var(--gold);
-  border-radius: 99px;
-}
-.photo {
-  position: relative;
-  margin: 0;
-  overflow: hidden;
-  aspect-ratio: 5 / 3;
-  max-width: 100%;
-  border: 1px solid rgba(255,255,255,.35);
-  border-radius: 18px;
-  background: #291519;
-  box-shadow: 0 18px 44px rgba(0,0,0,.26);
-}
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(transparent, rgba(30,10,12,.35));
-  pointer-events: none;
-}
-.photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .65s ease;
-}
-.photo:hover img { transform: scale(1.035); }
+header{background:#632024;color:#fff;border-bottom:8px solid #ffc20e;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:center;padding-block:22px}
+.brand{display:flex;gap:20px;align-items:center;min-width:0}
+.brand img{width:112px;height:112px;flex:none;border-radius:50%;background:#fff}
+h1{font:400 clamp(1.5rem,3.6vw,2.4rem)/1.15 var(--display);margin:0;text-wrap:balance}
+.brand p{margin:8px 0 0;color:#ffdf80;font-weight:500}
+.photo{margin:0;border:3px solid #ffc20e;border-radius:6px;overflow:hidden;aspect-ratio:5/3;max-width:100%}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* Main layout and section cards */
-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 344px;
-  grid-template-areas:
-    "notice notice"
-    "teams teams"
-    "sheet rail";
-  gap: 22px;
-  align-items: start;
-  padding-block: 28px 54px;
-}
-#notice {
-  grid-area: notice;
-  padding: 13px 17px;
-  border: 1px solid rgba(255,194,14,.72);
-  border-left: 5px solid var(--gold);
-  border-radius: 12px;
-  background: var(--soft);
-  color: var(--ink);
-  box-shadow: 0 5px 18px rgba(42,20,22,.045);
-  font-weight: 600;
-}
-.teams, .sheet, .rail {
-  min-width: 0;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.teams { grid-area: teams; }
-.sheet { grid-area: sheet; }
-.rail { grid-area: rail; position: sticky; top: 18px; }
-h2 {
-  margin: 0 0 15px;
-  color: var(--ink);
-  font: 400 1.18rem/1.28 var(--display);
-}
-.teams h2::before,
-.sheet .dayhead h2::before,
-.rail h2::before {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--maroon);
-  font: 700 .69rem/1.1 var(--data);
-  letter-spacing: .13em;
-}
-.teams h2::before { content: "01  /  CHOOSE YOUR TEAM"; }
-.sheet .dayhead h2::before { content: "02  /  AVAILABLE TEE TIMES"; }
-.rail h2::before { content: "YOUR SCHEDULE"; }
-:root[data-theme="dark"] .teams h2::before,
-:root[data-theme="dark"] .sheet .dayhead h2::before,
-:root[data-theme="dark"] .rail h2::before { color: var(--gold); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .teams h2::before,
-  :root:not([data-theme="light"]) .sheet .dayhead h2::before,
-  :root:not([data-theme="light"]) .rail h2::before { color: var(--gold); }
-}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"notice notice" "teams teams" "sheet rail";gap:22px;padding-block:22px 40px;align-items:start}
+#notice{grid-area:notice;background:var(--soft);border:1px solid var(--gold);border-radius:6px;padding:10px 14px}
+.teams{grid-area:teams}
+.sheet{grid-area:sheet;min-width:0}
+.rail{grid-area:rail;min-width:0}
+h2{font:400 1.15rem/1.25 var(--display);margin:0 0 10px}
 
-/* Team cards */
-.teamgrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.team {
-  position: relative;
-  overflow: hidden;
-  min-width: 0;
-  min-height: 92px;
-  padding: 14px 15px 13px;
-  text-align: left;
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--c);
-  border-radius: 12px;
-  background: var(--surface-soft);
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
-}
-.team::after {
-  content: "";
-  position: absolute;
-  right: -23px;
-  bottom: -44px;
-  width: 92px;
-  height: 92px;
-  border: 13px solid color-mix(in srgb, var(--c) 9%, transparent);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.team b {
-  position: relative;
-  z-index: 1;
-  display: block;
-  font: 700 1.18rem/1.2 var(--data);
-  letter-spacing: .015em;
-}
-.team span {
-  position: relative;
-  z-index: 1;
-  display: block;
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: .92rem;
-}
-.team:hover {
-  transform: translateY(-2px);
-  border-color: var(--c);
-  box-shadow: 0 8px 20px rgba(40,20,20,.09);
-}
-.team[aria-pressed="true"] {
-  border-color: var(--c);
-  background: var(--soft);
-  box-shadow: inset 0 0 0 1px var(--c), 0 7px 18px rgba(40,20,20,.07);
-}
-.team[aria-pressed="true"]::before {
-  content: "SELECTED";
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  color: var(--c);
-  font: 700 .58rem/1 var(--data);
-  letter-spacing: .08em;
-}
+.teamgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.team{background:var(--surface);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:6px;padding:10px 12px;text-align:left;min-width:0}
+.team b{display:block;font:700 1.25rem/1.1 var(--data)}
+.team span{color:var(--muted);font-size:.9rem}
+.team[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c);background:var(--soft)}
 
-/* Calendar */
-.cal {
-  margin-bottom: 22px;
-  padding: 15px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: var(--surface-soft);
-}
-.calnav {
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-  margin-bottom: 13px;
-}
-.arrow {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 42px;
-  min-height: 40px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface);
-  font-size: 1.35rem;
-  line-height: 1;
-  transition: background .16s ease, border-color .16s ease, transform .16s ease;
-}
-.arrow:not(:disabled):hover {
-  transform: translateY(-1px);
-  border-color: var(--maroon);
-  background: var(--soft);
-}
-.arrow:disabled { opacity: .35; }
-.calnav select,
-.rail select {
-  min-width: 0;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface);
-  font-weight: 600;
-}
-.calnav select { flex: 1; }
-.btn {
-  padding: 9px 14px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface);
-  font-weight: 700;
-  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
-}
-.btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 12px rgba(30,15,15,.08);
-}
-.btn:disabled { opacity: .55; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-}
-.dow {
-  padding: 1px 0 6px;
-  color: var(--muted);
-  text-align: center;
-  font: 700 .72rem/1.2 var(--data);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.day {
-  min-width: 0;
-  min-height: 52px;
-  padding: 6px 2px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  background: var(--surface);
-  text-align: center;
-  line-height: 1.15;
-  transition: border-color .15s ease, background .15s ease, transform .15s ease;
-}
-.day:not(:disabled):hover {
-  transform: translateY(-1px);
-  border-color: var(--maroon);
-}
-.day strong {
-  display: block;
-  font: 700 1.08rem/1.2 var(--data);
-  font-variant-numeric: tabular-nums;
-}
-.day small {
-  display: block;
-  min-height: 1.15em;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: .64rem;
-  white-space: nowrap;
-}
-.day:disabled { opacity: .28; }
-.day[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: 0 4px 10px rgba(99,32,36,.2);
-}
-.day[aria-pressed="true"] small { color: inherit; opacity: .82; }
-.dayhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
-.dayhead h2 { margin: 0; }
-.dayhead span {
-  margin-bottom: 2px;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  background: var(--surface-soft);
-  color: var(--muted);
-  font: 600 .82rem/1.2 var(--data);
-}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:18px}
+.calnav{display:flex;gap:6px;align-items:stretch;margin-bottom:8px}
+.arrow{flex:none;width:40px;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-size:1.2rem}
+.arrow:disabled{opacity:.35}
+.calnav select{flex:1;min-width:0;padding:7px;background:var(--surface);border:1px solid var(--line);border-radius:6px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;color:var(--muted);font-size:.8rem}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 0;text-align:center;line-height:1.2;min-width:0}
+.day strong{display:block;font:700 1.15rem/1.2 var(--data)}
+.day small{display:block;color:var(--muted);font-size:.72rem;min-height:1.2em;white-space:nowrap}
+.day:disabled{opacity:.35}
+.day[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.day[aria-pressed="true"] small{color:inherit}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dayhead span{color:var(--muted)}
+.slots{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.slots li{display:grid;grid-template-columns:108px minmax(0,1fr);border-top:1px solid var(--line)}
+.slots li:first-child{border-top:0}
+.time{white-space:nowrap;font:700 1.15rem/1.1 var(--data);padding:12px;border-right:1px solid var(--line);font-variant-numeric:tabular-nums;align-self:stretch}
+.time small{display:block;font:500 .8rem var(--body);color:var(--muted);margin-top:3px}
+.slot{margin:7px;min-height:48px;border-radius:5px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-width:0}
+.open{background:transparent;border:2px dashed var(--line)}
+.open:not(:disabled):hover{border-color:var(--accent);border-style:solid;background:var(--soft)}
+.open em{font-style:normal;font-weight:700;color:var(--accent)}
+.open:disabled{color:var(--muted)}
+.taken{background:var(--c);color:var(--ci);border:0}
+.taken b{overflow-wrap:anywhere}
+.taken small{display:block;font-size:.85rem}
+.taken .tag{font:700 .95rem var(--data);white-space:nowrap}
+.past{opacity:.55}
 
-/* Session list */
-.slots {
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-}
-.slots li {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  border-top: 1px solid var(--line);
-  transition: background .15s ease;
-}
-.slots li:first-child { border-top: 0; }
-.slots li:nth-child(even) { background: color-mix(in srgb, var(--surface-soft) 62%, transparent); }
-.time {
-  align-self: stretch;
-  padding: 13px 12px;
-  border-right: 1px solid var(--line);
-  font: 700 1.08rem/1.15 var(--data);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.time small {
-  display: block;
-  margin-top: 5px;
-  color: var(--muted);
-  font: 500 .77rem/1.25 var(--body);
-}
-.slot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
-  min-height: 52px;
-  margin: 6px;
-  padding: 8px 13px;
-  border-radius: 9px;
-  text-align: left;
-}
-.open {
-  border: 1.5px dashed #cfc3c1;
-  background: var(--surface);
-}
-.open:not(:disabled):hover {
-  border: 1.5px solid var(--maroon);
-  background: var(--soft);
-}
-.open em {
-  padding: 5px 10px;
-  border-radius: 99px;
-  background: var(--soft);
-  color: var(--maroon);
-  font-size: .82rem;
-  font-style: normal;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.open:disabled { color: var(--muted); }
-.taken {
-  border: 0;
-  background: var(--c);
-  color: var(--ci);
-  transition: filter .15s ease, transform .15s ease;
-}
-.taken:hover { filter: brightness(1.06); transform: translateY(-1px); }
-.taken b { overflow-wrap: anywhere; }
-.taken small { display: block; margin-top: 2px; font-size: .83rem; opacity: .88; }
-.taken .tag {
-  font: 700 .78rem/1 var(--data);
-  letter-spacing: .06em;
-  white-space: nowrap;
-}
-.past { opacity: .46; }
+.rail select{width:100%;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
+.up{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.up button{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 12px;display:grid;gap:2px}
+.up b{font:700 1.05rem var(--data)}
+.up span{display:flex;gap:7px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.empty{color:var(--muted);margin:0}
 
-/* Upcoming reservations */
-.rail select {
-  width: 100%;
-  margin: -2px 0 13px;
-}
-.hint { color: var(--muted); }
-.up {
-  display: grid;
-  gap: 9px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.up button {
-  display: grid;
-  gap: 5px;
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--c);
-  border-radius: 10px;
-  background: var(--surface-soft);
-  text-align: left;
-  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
-}
-.up button:hover {
-  transform: translateY(-1px);
-  border-color: var(--c);
-  box-shadow: 0 6px 16px rgba(35,15,17,.07);
-}
-.up b {
-  font: 700 1rem/1.25 var(--data);
-  font-variant-numeric: tabular-nums;
-}
-.up span {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  overflow-wrap: anywhere;
-  color: var(--muted);
-  font-size: .88rem;
-}
-.dot {
-  width: 9px;
-  height: 9px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--c);
-}
-.empty {
-  margin: 0;
-  padding: 13px 12px;
-  border: 1px dashed var(--line);
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: .93rem;
-}
+dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--surface);color:var(--ink);border:0;border-top:8px solid var(--gold);border-radius:10px;padding:18px}
+dialog::backdrop{background:rgba(20,6,8,.65)}
+dialog p{margin:0 0 14px;color:var(--muted)}
+label,legend{display:block;font-weight:600;margin-bottom:5px;padding:0}
+fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+.field{margin-bottom:14px}
+.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.hint{font-size:.85rem;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.btn{padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:transparent;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.error{color:var(--danger);font-weight:600;margin:0 0 10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;font-weight:600;width:max-content;max-width:calc(100% - 32px);z-index:5}
 
-/* Booking dialogs and toast */
-dialog {
-  width: min(460px, calc(100vw - 28px));
-  max-height: calc(100% - 28px);
-  overflow: auto;
-  padding: 23px;
-  border: 1px solid var(--line);
-  border-top: 6px solid var(--gold);
-  border-radius: 17px;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+@media (max-width:820px){
+  .mast{grid-template-columns:minmax(0,1fr);gap:16px}
+  .photo{aspect-ratio:2/1}
+  main{grid-template-columns:minmax(0,1fr);grid-template-areas:"notice" "teams" "sheet" "rail"}
+  .teamgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-dialog::backdrop {
-  background: rgba(22, 8, 10, .66);
-  backdrop-filter: blur(4px);
+@media (max-width:480px){
+  .brand{gap:12px}.brand img{width:72px;height:72px}
+  .slots li{grid-template-columns:92px minmax(0,1fr)}.time{padding:12px 8px}
 }
-dialog h2 { margin-bottom: 7px; }
-dialog p { margin: 0 0 16px; color: var(--muted); }
-label, legend {
-  display: block;
-  margin-bottom: 6px;
-  padding: 0;
-  font-weight: 700;
-}
-fieldset { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
-.field { margin-bottom: 15px; }
-.field input, .field select {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--surface-soft);
-}
-.hint { margin-top: 5px; font-size: .83rem; }
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-}
-.btn.primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.btn.danger { border-color: var(--danger); color: var(--danger); }
-.error { margin: 0 0 12px; color: var(--danger); font-weight: 700; }
-#toast {
-  position: fixed;
-  z-index: 20;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  width: max-content;
-  max-width: calc(100% - 32px);
-  padding: 12px 19px;
-  transform: translateX(-50%);
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 99px;
-  background: #261719;
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(0,0,0,.23);
-  font-weight: 700;
-}
-
-/* Tablet and mobile */
-@media (max-width: 900px) {
-  .wrap { padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
-  .mast { grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); gap: 24px; }
-  main {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "notice" "teams" "sheet" "rail";
-    gap: 18px;
-  }
-  .rail { position: static; }
-  .teamgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-@media (max-width: 620px) {
-  .wrap { padding-inline: max(15px, env(safe-area-inset-left, 0px)) max(15px, env(safe-area-inset-right, 0px)); }
-  .mast {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 19px;
-    padding-block: 23px 24px;
-  }
-  .brand { gap: 14px; }
-  .brand img { width: 76px; height: 76px; border-width: 3px; }
-  h1 { font-size: clamp(1.42rem, 6vw, 2rem); }
-  .brand p { margin-top: 8px; font-size: .87rem; }
-  .photo { aspect-ratio: 16 / 7; border-radius: 13px; }
-  main { gap: 14px; padding-block: 17px 34px; }
-  .teams, .sheet, .rail { padding: 16px; border-radius: 14px; }
-  .teamgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .team { min-height: 82px; padding: 12px; }
-  .cal { padding: 10px; }
-  .calnav { gap: 6px; }
-  .calnav select { font-size: .86rem; padding-inline: 8px; }
-  .calnav .btn { padding-inline: 9px; white-space: nowrap; }
-  .arrow { width: 36px; min-height: 38px; }
-  .btn { padding: 8px 10px; }
-  .grid { gap: 4px; }
-  .day { min-height: 45px; border-radius: 7px; }
-  .day strong { font-size: 1rem; }
-  .day small { font-size: .58rem; }
-  .slots li { grid-template-columns: 94px minmax(0, 1fr); }
-  .time { padding: 12px 8px; font-size: .98rem; }
-  .slot { gap: 7px; margin: 5px; padding: 8px 9px; }
-  .open em { padding: 5px 8px; font-size: .75rem; }
-  .taken .tag { font-size: .68rem; }
-}
-@media (max-width: 370px) {
-  .wrap { padding-inline: 12px; }
-  .teams, .sheet, .rail { padding: 13px; }
-  .brand img { width: 64px; height: 64px; }
-  .slots li { grid-template-columns: 84px minmax(0, 1fr); }
-  .time { font-size: .9rem; }
-  .calnav select { padding-inline: 7px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
 </style>
 </head>
 <body>
+  <script>
+ window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBDqIuLmt1IMhG0VUjwXfMW-nBkyUwMcLQ",
+  authDomain: "bchs-golf.firebaseapp.com",
+  projectId: "bchs-golf",
+  databaseURL: "https://bchs-golf-default-rtdb.firebaseio.com", 
+  storageBucket: "bchs-golf.firebasestorage.app",
+  messagingSenderId: "131507797168",
+  appId: "1:131507797168:web:b1d12ee18159f24cd10f75",
+  measurementId: "G-FW6216TBEW"
+ };
+ var firebaseConfig = window.FIREBASE_CONFIG;
+</script>
+
 
 <header>
   <div class="wrap mast">
@@ -768,31 +171,6 @@ fieldset { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
     <select id="filter"></select>
     <ul class="up" id="upcoming"></ul>
   </aside>
-
-<style>
-#facility-gallery{margin:28px auto 36px;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:0 12px 30px rgba(42,20,22,.07)}
-#facility-gallery .gallery-intro{max-width:680px;margin:0 0 20px;color:var(--muted)}
-#facility-gallery h2{margin:0 0 8px;font-family:var(--display);color:var(--maroon-deep)}
-#facility-gallery .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-#facility-gallery figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
-#facility-gallery figure:first-child{grid-column:1/-1}
-#facility-gallery img{display:block;width:100%;height:clamp(180px,28vw,340px);object-fit:contain;background:#f7f7f7}
-#facility-gallery figure:first-child img{height:clamp(230px,38vw,440px)}
-#facility-gallery figcaption{padding:11px 13px;color:var(--ink);font-weight:700}
-@media(max-width:620px){#facility-gallery .gallery-grid{grid-template-columns:1fr}#facility-gallery figure:first-child{grid-column:auto}#facility-gallery img,#facility-gallery figure:first-child img{height:auto;max-height:360px}}
-</style>
-<section id="facility-gallery" aria-labelledby="facility-gallery-title">
-  <h2 id="facility-gallery-title">Explore Barren County Golf</h2>
-  <p class="gallery-intro">Home of the Trojans and Trojanettes. Take a look at our golf program, facility, and the people who help make it possible.</p>
-  <div class="gallery-grid">
-    <figure><img src="02-barren-county-golf-logo.png" alt="Barren County Trojans and Trojanettes golf logo"><figcaption>Home of the Trojans &amp; Trojanettes</figcaption></figure>
-    <figure><img src="04-golf-simulator-facility-exterior.png" alt="Entrance to the Barren County indoor golf facility"><figcaption>Indoor golf facility</figcaption></figure>
-    <figure><img src="05-golf-simulator-interior.png" alt="Inside the Barren County golf simulator room"><figcaption>Golf simulator room</figcaption></figure>
-    <figure><img src="01-bcatc-instructor-contact.png" alt="Barren County Area Technology Center instructor contact information"><figcaption>Program contact</figcaption></figure>
-    <figure><img src="03-school-principal-contact.png" alt="Barren County school principal contact information"><figcaption>School administration</figcaption></figure>
-  </div>
-</section>
-
 </main>
 
 <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
@@ -800,17 +178,10 @@ fieldset { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; }
 
 <script>
 // ===== SHARED SCHEDULE SETUP =====
-// Replace these values with the Firebase Web App config from:
-// Firebase Console > Project settings > General > Your apps > SDK setup.
-// This browser config is intended for client-side use. Never paste service-account
-// files, private keys, or other server credentials into this public repository.
-const FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY_HERE",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL: "YOUR_DATABASE_URL",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "PASTE_APP_ID_HERE"
-};
+// Paste your Firebase Realtime Database address between the quotes, for example
+// "https://your-project-default-rtdb.firebaseio.com"
+// While this is empty, reservations are saved on one device only.
+const DATABASE_URL = "https://bchs-golf-default-rtdb.firebaseio.com";
 </script>
 
 <script>
@@ -881,9 +252,8 @@ const state = {
   date: now().date,
   filter: "all",
   bookings: new Map(),   // "YYYY-MM-DD_HHMM" -> booking
-  store: null,           // set once shared Firebase storage is ready
-  userId: null,          // Firebase anonymous user ID for this browser
-  online: false
+  store: null,           // set once storage is ready
+  online: true
 };
 // Start on the next day that still has a session left.
 if (slotsFor(state.date).every(m => isPast(state.date, m))) state.date = addDays(state.date, 1);
@@ -973,7 +343,7 @@ function showForm(date, m) {
     el("h2", { id: "dlgTitle" }, "Reserve the simulator"),
     el("p", {}, when(date, m)),
     el("div", { class: "field" }, el("label", { htmlFor: "fTeam" }, "Team"), sel),
-    el("div", { class: "field" }, el("label", { htmlFor: "fNote" }, "Note (optional)"), note,
+    el("div", { class: "field" }, el("label", { htmlFor: "fNote" }, "Name"), note,
       el("div", { class: "hint" }, "Everyone using the schedule can see this.")),
     err,
     el("div", { class: "actions" }, el("button", { class: "btn", type: "button", onclick: () => dlg.close() }, "Close"), go));
@@ -982,7 +352,7 @@ function showForm(date, m) {
     e.preventDefault();
     if (isPast(date, m)) { fail("That time has already started. Pick a later one."); return; }
     go.disabled = true; err.hidden = true;
-    const booking = { date, start: key(m), team: sel.value, note: note.value.trim(), by: state.userId };
+    const booking = { date, start: key(m), team: sel.value, note: note.value.trim(), by: deviceId };
     try {
       const ok = await state.store.create(`${date}_${key(m)}`, booking);
       if (!ok) { fail("Someone else just took this time. Close and pick another."); return; }
@@ -999,7 +369,7 @@ function showBooking(id) {
   const b = state.bookings.get(id);
   if (!b) return;
   const m = toMin(b.start);
-  const mine = Boolean(state.userId) && b.by === state.userId;
+  const mine = b.by === deviceId;
   const can = state.online && mine && !isPast(b.date, m);
   const err = el("p", { class: "error", role: "alert", hidden: true });
   let armed = false;
@@ -1014,7 +384,7 @@ function showBooking(id) {
     el("h2", { id: "dlgTitle" }, teamName(b.team)),
     el("p", {}, when(b.date, m)),
     b.note ? el("p", {}, b.note) : null,
-    mine ? null : el("p", {}, "This time is reserved. It can only be cancelled from the browser that made the reservation."),
+    mine ? null : el("p", {}, "This time is reserved. It can only be cancelled from the device that booked it, or by whoever manages the schedule."),
     err,
     el("div", { class: "actions" }, el("button", { class: "btn", type: "button", onclick: () => dlg.close() }, "Close"), can ? cancel : null)].filter(Boolean));
   if (!dlg.open) dlg.showModal();
@@ -1027,129 +397,54 @@ function toast(msg) {
 }
 function notice(msg) { $("notice").textContent = msg; $("notice").hidden = !msg; }
 
-// ---- Shared Firebase storage ----
-// Keep the previous device ID only to import reservations from this browser's
-// old local preview into the shared database.
+// ---- Storage ----
+// Remembers which reservations were made on this device, so it can cancel them.
 const deviceId = pref.get("bcgolf.device") || Math.random().toString(36).slice(2, 12);
 pref.set("bcgolf.device", deviceId);
 
 const valid = b => b && /^\d{4}-\d\d-\d\d$/.test(b.date) && /^\d{4}$/.test(b.start) && TEAMS.some(t => t.id === b.team);
 
-function firebaseConfigReady() {
-  const required = ["apiKey", "authDomain", "databaseURL", "projectId", "appId"];
-  return required.every(key => {
-    const value = FIREBASE_CONFIG[key];
-    return typeof value === "string" && value.trim() && !/(PASTE_|YOUR_)/i.test(value.trim());
-  });
-}
-
-function readOldLocalBookings() {
-  try { return JSON.parse(pref.get("bcgolf.bookings") || "{}"); }
-  catch { return {}; }
+function useLocal() {
+  let saved = {};
+  try { saved = JSON.parse(pref.get("bcgolf.bookings") || "{}"); } catch {}
+  state.bookings = new Map(Object.entries(saved).filter(([, b]) => valid(b)));
+  const persist = () => pref.set("bcgolf.bookings", JSON.stringify(Object.fromEntries(state.bookings)));
+  state.store = {
+    local: true,
+    async create(id, b) { if (state.bookings.has(id)) return false; state.bookings.set(id, b); persist(); return true; },
+    async remove(id) { state.bookings.delete(id); persist(); }
+  };
+  notice("Preview mode: reservations are saved on this device only. Other people can't see them.");
+  render();
 }
 
 async function connect() {
-  if (!firebaseConfigReady()) {
-    state.online = false;
-    notice("Shared reservations are not connected yet. Add your Firebase Web App config in index.html, then publish the site again.");
-    render();
-    return;
-  }
-
-  const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
-  const [appSdk, authSdk, dbSdk] = await Promise.all([
-    import(SDK + "firebase-app.js"),
-    import(SDK + "firebase-auth.js"),
-    import(SDK + "firebase-database.js")
-  ]);
-
-  const app = appSdk.initializeApp(FIREBASE_CONFIG);
-  const auth = authSdk.getAuth(app);
-
-  // Reuse this browser's anonymous Firebase identity after page reloads.
-  const existingUser = await new Promise((resolve, reject) => {
-    let unsubscribe = () => {};
-    unsubscribe = authSdk.onAuthStateChanged(auth, user => {
-      unsubscribe();
-      resolve(user);
-    }, error => {
-      unsubscribe();
-      reject(error);
-    });
-  });
-  const user = existingUser || (await authSdk.signInAnonymously(auth)).user;
-  state.userId = user.uid;
-
-  const db = dbSdk.getDatabase(app);
-  const slot = id => dbSdk.ref(db, "bookings/" + id);
+  if (!DATABASE_URL) return useLocal();
+  const SDK = "https://www.gstatic.com/firebasejs/13.3.0/";
+  const [{ initializeApp }, fb] = await Promise.all([import(SDK + "firebase-app.js"), import(SDK + "firebase-database.js")]);
+  const db = fb.getDatabase(initializeApp({ databaseURL: DATABASE_URL }));
+  const slot = id => fb.ref(db, "bookings/" + id);
   const store = {
-    async create(id, booking) {
-      // Atomic create prevents two devices from reserving the same time.
-      const result = await dbSdk.runTransaction(
-        slot(id),
-        current => current === null ? booking : undefined,
-        { applyLocally: false }
-      );
+    async create(id, b) {
+      // A transaction means two people can't both get the same time.
+      const result = await fb.runTransaction(slot(id), current => current === null ? b : undefined, { applyLocally: false });
       return result.committed;
     },
-    async remove(id) {
-      // Database rules only permit the authenticated owner to remove a booking.
-      await dbSdk.remove(slot(id));
-    }
+    async remove(id) { await fb.remove(slot(id)); }
   };
-
-  // Import reservations from this browser's old local preview, when present.
-  // Local preview bookings on other devices were never uploaded and cannot be
-  // transferred automatically.
-  const oldBookings = readOldLocalBookings();
-  let imported = 0;
-  for (const [id, booking] of Object.entries(oldBookings)) {
-    if (!valid(booking) || booking.by !== deviceId || !/^\d{4}-\d\d-\d\d_\d{4}$/.test(id)) continue;
-    const sharedBooking = { ...booking, by: user.uid };
-    const result = await dbSdk.runTransaction(
-      slot(id),
-      current => current === null ? sharedBooking : undefined,
-      { applyLocally: false }
-    );
-    if (result.committed) imported++;
-  }
-  if (Object.keys(oldBookings).length) pref.set("bcgolf.bookings", "{}");
-
-  state.store = store;
   const offline = "Can't reach the shared schedule. Booking is paused until the connection returns.";
-  let slow = setTimeout(() => {
-    state.online = false;
-    notice(offline);
-    render();
-  }, 8000);
-
-  dbSdk.onValue(dbSdk.ref(db, ".info/connected"), snap => {
-    if (snap.val()) {
-      clearTimeout(slow);
-      state.online = true;
-      notice("");
-    } else {
-      state.online = false;
-      slow = setTimeout(() => {
-        state.online = false;
-        notice(offline);
-        render();
-      }, 4000);
-    }
-    render();
+  let slow = setTimeout(() => { state.online = false; notice(offline); render(); }, 8000);
+  fb.onValue(fb.ref(db, ".info/connected"), snap => {
+    clearTimeout(slow);
+    if (snap.val()) { state.online = true; notice(""); render(); }
+    else slow = setTimeout(() => { state.online = false; notice(offline); render(); }, 4000);
   });
-
-  // Every visitor receives live updates as any device books or cancels.
-  dbSdk.onValue(dbSdk.ref(db, "bookings"), snap => {
+  // Fires right away, then again every time any device books or cancels.
+  fb.onValue(fb.ref(db, "bookings"), snap => {
     state.bookings = new Map(Object.entries(snap.val() || {}).filter(([, b]) => valid(b)));
+    state.store = store;
     render();
-    if (imported) toast(`Moved ${imported} previous reservation${imported === 1 ? "" : "s"} to the shared schedule`);
-  }, error => {
-    state.online = false;
-    notice("The shared schedule couldn't be loaded. Check your Firebase database rules.");
-    console.error("Firebase schedule read failed:", error);
-    render();
-  });
+  }, () => notice("The schedule couldn't be loaded. Check the database rules."));
 }
 
 $("filter").append(el("option", { value: "all" }, "All teams"), ...TEAMS.map(t => el("option", { value: t.id }, teamName(t.id))));
@@ -1165,13 +460,7 @@ $("next").addEventListener("click", () => goMonth(monthStart(state.date, 1)));
 $("todayBtn").addEventListener("click", () => goTo(now().date));
 setInterval(render, 60000);
 render();
-connect().catch(error => {
-  state.online = false;
-  state.store = null;
-  notice("The shared schedule could not connect. Check the Firebase Web App config, enable Anonymous sign-in, and publish the database rules.");
-  console.error("Firebase connection failed:", error);
-  render();
-});
+connect().catch(() => notice("The schedule couldn't be loaded. Refresh the page to try again."));
 })();
 </script>
 
